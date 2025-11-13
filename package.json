@@ -1,0 +1,33 @@
+{
+  "name": "vulnerability-scanner",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Vulnerability scanner for RIC and upstream images",
+  "main": "scanner.js",
+  "scripts": {
+    "scan": "node scanner.js",
+    "scan:upstream": "SCAN_TYPE=upstream node scanner.js",
+    "scan:ric": "SCAN_TYPE=ric node scanner.js",
+    "scan:simulate": "SIMULATE_RIC=true node scanner.js",
+    "setup": "npm install && cp .env.example .env",
+    "test": "SIMULATE_RIC=true node scanner.js",
+    "ric": "node ric-manager.js",
+    "ric:add": "node ric-manager.js add",
+    "ric:list": "node ric-manager.js list",
+    "ric:test": "node ric-manager.js test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "chalk": "^5.3.0",
+    "commander": "^11.1.0",
+    "dotenv": "^16.3.1",
+    "ora": "^7.0.1",
+    "p-limit": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
